@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<!--
+  BRAND BOOK TEMPLATE
+  How to use: keep the CSS and page structure; replace ALL content with the
+  brand's own. Set the variables in :root to the approved visual direction.
+  Each .page is one PDF page (A4 portrait). Components demonstrated below:
+  cover, toc, section header, card grids, do/don't pair, quote callouts,
+  dark callout, tables, palette swatches, type specimen, folder map, north star.
+  Render: chrome --headless --disable-gpu --no-pdf-header-footer --print-to-pdf=out.pdf file.html
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Brand Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- Swap families to the brand's approved pair; keep both weights minimal -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* ===== BRAND VARIABLES — set these per brand ===== */
+    --accent:        #D5FF45;   /* highlight color — used as text highlighter + small accents */
+    --accent-ink:    #1a2400;   /* readable ink on top of accent */
+    --brand:         #00373D;   /* brand primary — CTAs, kickers, emphasis */
+    --ink:           #111111;   /* body ink */
+    --muted:         #6b6b6b;   /* secondary text */
+    --canvas:        #fafaf8;   /* page background */
+    --card:          #ffffff;   /* card background */
+    --cream:         #fdfbec;   /* soft callout background */
+    --rule:          #e7e7e2;   /* hairlines */
+    --never:         #b3372f;   /* "never / misuse" red */
+    --never-bg:      #fdf1f0;
+    --font-display:  "DM Serif Display", Georgia, "Times New Roman", serif;
+    --font-body:     "Plus Jakarta Sans", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:var(--canvas);color:var(--ink);font-family:var(--font-body);font-size:10.5pt;line-height:1.55;font-weight:500}
+  @page{size:210mm 297mm;margin:0}
+  .page{width:210mm;min-height:297mm;padding:18mm 16mm 16mm;page-break-after:always;position:relative;background:var(--canvas)}
+  .page:last-child{page-break-after:auto}
+
+  /* ---- typography ---- */
+  .kicker{font-size:8pt;letter-spacing:.18em;text-transform:uppercase;color:var(--brand);font-weight:600;margin-bottom:4mm}
+  h1.display{font-family:var(--font-display);font-weight:400;font-size:26pt;line-height:1.12;letter-spacing:-.01em;margin-bottom:5mm}
+  h1.display em{font-style:italic}
+  .lede{font-size:12pt;line-height:1.5;max-width:150mm;color:#333;margin-bottom:8mm}
+  .hl{background:linear-gradient(transparent 55%, var(--accent) 55%, var(--accent) 92%, transparent 92%);padding:0 .08em}
+  .label{font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:2.5mm}
+  .tag{display:inline-block;font-size:6.5pt;letter-spacing:.12em;font-weight:600;border:1px solid var(--rule);color:var(--muted);border-radius:99px;padding:.5mm 2.5mm;vertical-align:middle;margin-left:2mm}
+
+  /* ---- cards & grids ---- */
+  .card{background:var(--card);border:1px solid var(--rule);border-radius:5mm;padding:7mm;break-inside:avoid}
+  .grid{display:grid;gap:5mm;margin-bottom:5mm}
+  .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+  .card h3{font-size:11pt;font-weight:600;margin-bottom:1.5mm}
+  .card p{color:#3c3c3c;font-size:9.5pt}
+  .card .big-n{font-family:var(--font-display);font-size:20pt;color:var(--brand);line-height:1;margin-bottom:2mm}
+
+  /* ---- do / don't pair ---- */
+  .do-card{border:1.5px solid var(--brand)}
+  .dont-card{border:1.5px solid #efb9b4;background:#fff}
+  .badge{display:inline-block;font-size:7pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;border-radius:99px;padding:1mm 3.5mm;margin-bottom:3.5mm}
+  .badge-do{background:var(--brand);color:#fff}
+  .badge-never{background:var(--never-bg);color:var(--never);border:1px solid #efb9b4}
+  ul.rules{list-style:none}
+  ul.rules li{padding-left:5mm;position:relative;margin-bottom:2mm;font-size:9.5pt;color:#333}
+  ul.rules li::before{content:"";position:absolute;left:0;top:.45em;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--ink)}
+  .dont-card ul.rules li::before{background:var(--never)}
+
+  /* ---- callouts ---- */
+  .callout{background:var(--cream);border-radius:5mm;padding:7mm 8mm;margin-bottom:5mm;break-inside:avoid}
+  .callout .label{color:var(--brand)}
+  .callout-dark{background:#0c0c0c;color:#fff;border-radius:5mm;padding:7mm 8mm;margin-bottom:5mm}
+  .callout-dark .label{color:var(--accent)}
+  .callout-dark p{color:#e8e8e8}
+  .quote{font-family:var(--font-display);font-style:italic;font-size:16pt;line-height:1.35;color:var(--ink)}
+  .quote-sm{font-family:var(--font-display);font-style:italic;font-size:13pt;line-height:1.4}
+
+  /* ---- tables ---- */
+  table{width:100%;border-collapse:collapse;font-size:9.5pt}
+  th{text-align:left;font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:0 3mm 2.5mm 0;border-bottom:1px solid var(--rule)}
+  td{padding:3mm 3mm 3mm 0;border-bottom:1px solid var(--rule);vertical-align:top;color:#333}
+  td:first-child{font-weight:600;color:var(--ink)}
+
+  /* ---- TOC ---- */
+  .toc-row{display:flex;align-items:baseline;gap:5mm;padding:3.2mm 0;border-bottom:1px solid var(--rule)}
+  .toc-row .n{font-size:8pt;color:var(--muted);font-weight:600;letter-spacing:.1em;width:8mm}
+  .toc-row .t{font-weight:600;font-size:10.5pt}
+  .toc-row .d{margin-left:auto;color:var(--muted);font-size:8.5pt}
+
+  /* ---- palette swatches ---- */
+  .swatch{background:var(--card);border:1px solid var(--rule);border-radius:5mm;overflow:hidden;break-inside:avoid}
+  .swatch .chip{height:22mm}
+  .swatch .info{padding:3.5mm 4.5mm}
+  .swatch .info b{display:block;font-size:9.5pt}
+  .swatch .info span{display:block;color:var(--muted);font-size:8pt;margin-top:.5mm}
+
+  /* ---- type specimen ---- */
+  .specimen{background:var(--card);border:1px solid var(--rule);border-radius:5mm;padding:7mm 8mm;margin-bottom:5mm}
+  .specimen .spec-head{display:flex;justify-content:space-between;margin-bottom:4mm}
+  .specimen .spec-head span{font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+  /* ---- folder map ---- */
+  pre.tree{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:8.5pt;line-height:1.8;background:var(--card);border:1px solid var(--rule);border-radius:5mm;padding:7mm;color:#333}
+  pre.tree b{color:var(--ink)}
+  pre.tree .note{color:var(--muted)}
+
+  /* ---- cover & back ---- */
+  .cover{display:flex;flex-direction:column}
+  .cover .brandline{display:flex;justify-content:space-between;align-items:center;font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .cover .brandline .name{color:var(--brand);font-size:10pt;letter-spacing:.02em;text-transform:none}
+  .cover .middle{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .cover h1{font-family:var(--font-display);font-size:42pt;line-height:1.08;font-style:italic;font-weight:400;margin:4mm 0 8mm}
+  .meta-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm;background:#f1f1ec;border-radius:4mm;padding:8mm 10mm;text-align:center}
+  .meta-strip .label{margin-bottom:1mm}
+  .back-page{display:flex;align-items:flex-start;justify-content:center;padding-top:25mm}
+  .back-page p{font-size:8pt;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- ===================== COVER ===================== -->
+<section class="page cover">
+  <div class="brandline"><span class="name">Brand Name</span><span>Brand Book · V1.0</span></div>
+  <div class="middle">
+    <div class="kicker">The Brand Book</div>
+    <h1>A tool,<br><span class="hl">not forever</span>.</h1>
+    <p class="lede">The single source of truth for the brand. Strategy, voice, identity, and the rules that keep every artifact honest. If your work carries this name, start here.</p>
+  </div>
+  <div class="meta-strip">
+    <div><div class="label">Document</div>Modern Brand Book</div>
+    <div><div class="label">Issued</div>Month Year</div>
+    <div><div class="label">Companion</div>design-system.md</div>
+  </div>
+</section>
+
+<!-- ===================== TOC ===================== -->
+<section class="page">
+  <div class="kicker">How to read this</div>
+  <h1 class="display">Strategy first. Rules second.</h1>
+  <p class="lede">The first two sections are the brain of the brand — read them even if you read nothing else. The rest are the rules that protect that thinking in the wild.</p>
+  <div class="toc-row"><span class="n">01</span><span class="t">Strategy</span><span class="d">Mission, archetype, the one idea</span></div>
+  <div class="toc-row"><span class="n">02</span><span class="t">Verbal Identity</span><span class="d">Voice, pillars, writing rules</span></div>
+  <div class="toc-row"><span class="n">03</span><span class="t">Logo System</span><span class="d">Marks, placement, misuse</span></div>
+  <div class="toc-row"><span class="n">04</span><span class="t">Color &amp; Typography</span><span class="d">Palette and type</span></div>
+  <div class="toc-row"><span class="n">05</span><span class="t">Imagery Direction</span><span class="d">Real people, never AI</span></div>
+  <div class="toc-row"><span class="n">06</span><span class="t">Motion &amp; Animation</span><span class="d">Calm, purposeful motion</span></div>
+  <div class="toc-row"><span class="n">07</span><span class="t">Digital / UI Application</span><span class="d">Components, formats, CTAs</span></div>
+  <div class="toc-row"><span class="n">08</span><span class="t">Accessibility Standards</span><span class="d">Contrast, motion, alt text</span></div>
+  <div class="toc-row"><span class="n">09</span><span class="t">AI-Generated Content Rules</span><span class="d">Banned, allowed, the test</span></div>
+  <div class="toc-row"><span class="n">10</span><span class="t">How It All Connects</span><span class="d">The folder map</span></div>
+  <div class="callout" style="margin-top:8mm">
+    <div class="label">The rule of last resort</div>
+    <p>When a decision is not covered in this book, choose the option that is more honest and less salesy. That is always the right answer.</p>
+  </div>
+</section>
+
+<!-- ===================== SECTION PAGE — component sampler ===================== -->
+<section class="page">
+  <div class="kicker">01 — Strategy <span class="tag">Proposed</span></div>
+  <h1 class="display">The brain of the brand.</h1>
+  <p class="lede">Everything visual and verbal in this book exists to express what is on this page.</p>
+
+  <div class="grid g2">
+    <div class="card"><div class="label">Mission</div><p>Make X <b>honest, structured, and trustworthy</b>, so that Y.</p></div>
+    <div class="card"><div class="label">Archetype — The Sage</div><p>The Sage seeks truth and shares it plainly, with a <b>Caregiver heart</b> so the truth feels supportive, not clinical.</p></div>
+  </div>
+
+  <div class="callout">
+    <div class="label">Core narrative · The one idea to protect</div>
+    <p class="quote">The product is a tool, <span class="hl">not a crutch</span>. A transformation of identity, not a number on a scale.</p>
+  </div>
+
+  <div class="grid g2">
+    <div class="card do-card">
+      <span class="badge badge-do">Voice — Always</span>
+      <ul class="rules"><li>Credible</li><li>Calm</li><li>Honest</li></ul>
+    </div>
+    <div class="card dont-card">
+      <span class="badge badge-never">Anti-voice — Never</span>
+      <ul class="rules"><li>Preachy</li><li>Salesy</li><li>Hype-driven</li></ul>
+    </div>
+  </div>
+
+  <table>
+    <tr><th>Make them feel</th><th>Never make them feel</th></tr>
+    <tr><td>"Finally, someone being straight with me"</td><td>Judged for past attempts</td></tr>
+    <tr><td>"This is a real, serious approach"</td><td>Pressured into a quick decision</td></tr>
+  </table>
+</section>
+
+<!-- ===================== COLOR & TYPE — component sampler ===================== -->
+<section class="page">
+  <div class="kicker">04 — Color &amp; Typography</div>
+  <h1 class="display">Dark canvas, lime highlight.</h1>
+  <p class="lede">A quick reference. Update tokens once, in one place.</p>
+
+  <div class="label">Core palette</div>
+  <div class="grid g3">
+    <div class="swatch"><div class="chip" style="background:#0A0A0A"></div><div class="info"><b>Background</b><span>#0A0A0A · main background</span></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--accent)"></div><div class="info"><b>Accent</b><span>#D5FF45 · highlighted keywords only</span></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--brand)"></div><div class="info"><b>CTA</b><span>#00373D · primary buttons</span></div></div>
+  </div>
+
+  <div class="specimen">
+    <div class="spec-head"><span>Display headline</span><span>DM Serif Display · Italic · 400</span></div>
+    <div class="quote" style="font-size:22pt">It's a tool, <span class="hl">not forever</span>.</div>
+  </div>
+  <div class="specimen">
+    <div class="spec-head"><span>Body, UI &amp; CTA</span><span>Plus Jakarta Sans · Medium · 500</span></div>
+    <p style="font-size:13pt;font-weight:600;margin-bottom:2mm">A doctor-led program built for India.</p>
+    <p>One weight only. Hierarchy comes from size and letter-spacing, not weight.</p>
+  </div>
+
+  <table>
+    <tr><th>Role</th><th>Font</th><th>Size</th></tr>
+    <tr><td>Heading 1</td><td>DM Serif Display Regular</td><td>56px</td></tr>
+    <tr><td>Body</td><td>Plus Jakarta Sans Medium</td><td>16px</td></tr>
+  </table>
+</section>
+
+<!-- ===================== FOLDER MAP — component sampler ===================== -->
+<section class="page">
+  <div class="kicker">10 — How it all connects</div>
+  <h1 class="display">The folder map.</h1>
+  <p class="lede">The <b>brand/</b> folder is the foundation. Every project draws from it.</p>
+  <pre class="tree">brand/
+├── <b>brand-book.md</b>      <span class="note">← you are here. Start here.</span>
+├── design-system.md   <span class="note">full visual spec: tokens, colors, type</span>
+├── personas.md        <span class="note">audience detail</span>
+└── assets/            <span class="note">logo lockups, marks, icons</span></pre>
+  <div class="grid g2">
+    <div class="card"><div class="label">New teammate — read in this order</div><p><b>1.</b> This brand book<br><b>2.</b> personas.md<br><b>3.</b> design-system.md</p></div>
+    <div class="card"><div class="label">Building a campaign</div><p>The brand book sets the <b>rules</b>. The campaign brief sets the strategy for one narrative. The work must honor both.</p></div>
+  </div>
+</section>
+
+<!-- ===================== NORTH STAR ===================== -->
+<section class="page">
+  <div class="kicker">The North Star</div>
+  <h1 class="display">If you remember nothing else.</h1>
+  <div class="callout">
+    <p class="quote">It is a tool, <span class="hl">not forever</span>. We give people the whole system, under real oversight, without the shame.</p>
+    <div class="label" style="margin-top:4mm">The Brand Promise · V1.0</div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><div class="label">One rule</div><p>The ad and the landing page are <b>one emotional contract</b>. Whatever the ad promises, the page delivers in three seconds.</p></div>
+    <div class="card"><div class="label">One filter</div><p>Before anything ships, ask: <b>"Would a thoughtful expert read this and nod?"</b> If yes, ship it. If they would wince, rewrite it.</p></div>
+  </div>
+</section>
+
+<!-- ===================== BACK ===================== -->
+<section class="page back-page">
+  <p>Brand Name · Brand Book · V1.0 · Month Year</p>
+</section>
+
+</body>
+</html>

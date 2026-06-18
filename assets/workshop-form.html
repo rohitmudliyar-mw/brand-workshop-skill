@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>joykid — Brand Workshop</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#111;--muted:#737373;--canvas:#fff;--card:#fff;--rule:#e4e4e4;--soft:#f6f6f6}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--canvas);color:var(--ink);font-family:"Plus Jakarta Sans",-apple-system,sans-serif;font-weight:500;font-size:15px;line-height:1.55;padding:48px 20px 120px}
+  .wrap{max-width:760px;margin:0 auto}
+  .kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);font-weight:700;margin-bottom:8px}
+  h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:40px;line-height:1.1;margin-bottom:10px}
+  h1 em{font-style:italic;background:linear-gradient(transparent 58%,#e9e9e9 58%,#e9e9e9 94%,transparent 94%)}
+  .lede{color:#555;margin-bottom:40px;max-width:560px}
+  section{border:1px solid var(--rule);border-radius:14px;padding:28px;margin-bottom:24px}
+  h2{font-size:18px;font-weight:700;margin-bottom:4px}
+  .hint{color:var(--muted);font-size:13px;margin-bottom:20px}
+  label.fl{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:16px 0 6px}
+  input[type=text],textarea{width:100%;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font:inherit;background:#fff}
+  textarea{min-height:74px;resize:vertical}
+  input:focus,textarea:focus{outline:2px solid var(--ink);border-color:transparent}
+  /* spectrum */
+  .spec{padding:14px 0;border-bottom:1px solid var(--rule)}
+  .spec:last-child{border-bottom:none}
+  .spec .ends{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:2px}
+  .spec .ends small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;max-width:240px}
+  .spec .ends .r{text-align:right}
+  input[type=range]{width:100%;accent-color:var(--ink);margin-top:10px}
+  /* traits: tab switch + single click */
+  .seg{display:inline-flex;border:1px solid var(--ink);border-radius:99px;overflow:hidden;margin-bottom:6px}
+  .seg button{font:inherit;font-size:13.5px;font-weight:700;border:none;background:#fff;color:var(--ink);padding:9px 22px;cursor:pointer}
+  .seg button.on{background:var(--ink);color:#fff}
+  .counter{font-size:13px;color:var(--muted);margin:10px 0 14px}
+  .counter b{color:var(--ink)}
+  .traits{display:flex;flex-wrap:wrap;gap:8px}
+  .trait{user-select:none;cursor:pointer;border:1px solid var(--rule);border-radius:99px;padding:7px 14px;font-size:13.5px;background:#fff;position:relative}
+  .trait:hover{border-color:var(--ink)}
+  .trait.top{background:var(--ink);border-color:var(--ink);color:#fff}
+  .trait.top::after{content:" ✓";font-size:11px}
+  .trait.never{background:var(--soft);border-color:#cfcfcf;color:var(--muted);text-decoration:line-through}
+  .trait.never::after{content:" ✕";font-size:11px;text-decoration:none;display:inline-block}
+  /* archetypes: simple checkboxes */
+  .arch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .arch{display:block;border:1px solid var(--rule);border-radius:12px;padding:14px;background:#fff;cursor:pointer;position:relative}
+  .arch:hover{border-color:var(--ink)}
+  .arch h3{font-size:14.5px;font-weight:700;padding-right:30px}
+  .arch p{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .arch input{position:absolute;top:14px;right:14px;width:18px;height:18px;accent-color:var(--ink)}
+  .arch .rank{display:none;position:absolute;top:38px;right:12px;font-size:10px;font-weight:700;letter-spacing:.08em;background:var(--ink);color:#fff;border-radius:99px;padding:2px 8px}
+  .arch.picked{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+  .arch.picked .rank{display:block}
+  /* this or that */
+  .tot{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+  .tot:last-child{border-bottom:none}
+  .tot .q{flex:1 1 100%;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:2px}
+  .tot label{flex:1;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:13.5px;background:#fff}
+  .tot label:hover{border-color:var(--ink)}
+  .tot label b{display:block;font-size:14px}
+  .tot label small{color:var(--muted)}
+  .tot input{display:none}
+  .tot label:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);background:var(--soft)}
+  /* submit */
+  .submit-bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-top:1px solid var(--rule);padding:14px 20px;display:flex;justify-content:center;gap:16px;align-items:center}
+  button.primary{font:inherit;font-weight:700;background:var(--ink);color:#fff;border:none;border-radius:99px;padding:14px 34px;font-size:15px;cursor:pointer}
+  button.primary:hover{opacity:.85}
+  #status{font-size:13px;color:var(--muted)}
+  .ok{color:#111 !important;font-weight:700}
+  .err{color:#b3372f !important;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Brand Workshop</div>
+  <h1>joykid, <em>defined</em>.</h1>
+  <p class="lede">Everything is pre-filled from your last submission — including proposed strategy answers you can now edit. Change anything, then submit to regenerate the brand book.</p>
+
+  <section>
+    <h2>Basics</h2>
+    <label class="fl" for="f-name">Brand name</label>
+    <input type="text" id="f-name" value="joykid">
+    <label class="fl" for="f-what">What it does (one line)</label>
+    <input type="text" id="f-what" value="Kids nutrition for parents">
+    <label class="fl" for="f-aud">Audience (one line)</label>
+    <input type="text" id="f-aud" value="Parents of young kids who distrust cartoon-mascot 'health' food">
+  </section>
+
+  <section>
+    <h2>1 · Brand Spectrum</h2>
+    <p class="hint">Drag each slider to where joykid sits between the two poles.</p>
+    <div id="spectrums"></div>
+  </section>
+
+  <section>
+    <h2>2 · The Blueprint — personality traits</h2>
+    <p class="hint">Choose a mode below, then click traits to toggle them. Pick 5 of each.</p>
+    <div class="seg">
+      <button type="button" id="mode-top" class="on" onclick="setMode('top')">Picking TOP ✓</button>
+      <button type="button" id="mode-never" onclick="setMode('never')">Picking NEVER ✕</button>
+    </div>
+    <div class="counter">Top: <b id="c-top">0</b>/5 &nbsp;·&nbsp; Never: <b id="c-never">0</b>/5</div>
+    <div class="traits" id="traits"></div>
+  </section>
+
+  <section>
+    <h2>3 · Brand Archetype</h2>
+    <p class="hint">Tick up to 3. The order you tick them = their rank (shown on the card).</p>
+    <div class="arch-grid" id="archetypes"></div>
+  </section>
+
+  <section>
+    <h2>4 · This or That — visual instincts</h2>
+    <p class="hint">Gut picks. These set the visual direction.</p>
+    <div id="tot"></div>
+  </section>
+
+  <section>
+    <h2>5 · Strategy</h2>
+    <p class="hint">Pre-filled with the proposed answers from V0.1 of the book — edit freely. The last one is the spine of the brand.</p>
+    <label class="fl" for="s-mission">Mission — "We exist to ___, so that ___"</label>
+    <textarea id="s-mission">Take the guesswork and the guilt out of feeding kids — so parents can see exactly what their child eats, why it's right for their age, and relax.</textarea>
+    <label class="fl" for="s-enemy">The enemy — what does kids' nutrition get wrong?</label>
+    <textarea id="s-enemy">"Health drinks" that are half sugar with a cartoon on the box, and apps that sell guilt to parents.</textarea>
+    <label class="fl" for="s-neversay">Never-say — a competitor billboard line joykid would never use</label>
+    <textarea id="s-neversay">"Makes your kid taller in 90 days!"</textarea>
+    <label class="fl" for="s-idea">The one idea to protect</label>
+    <textarea id="s-idea">Joy on the outside. Science on the inside.</textarea>
+    <label class="fl" for="s-feel">After reading your page, a parent should think…</label>
+    <textarea id="s-feel">"Finally, a label I can actually read." / "Someone did the homework for me." / "My kid asks for this — and I'm fine with it."</textarea>
+    <label class="fl" for="s-neverfeel">…and must never feel</label>
+    <textarea id="s-neverfeel">Guilty about past choices; lectured; tricked by a mascot; scared into buying.</textarea>
+    <label class="fl" for="s-whynow">Why now</label>
+    <textarea id="s-whynow">Parents read labels now. The sugar backlash against legacy health drinks left a gap: nobody owns honest + joyful.</textarea>
+  </section>
+</div>
+
+<div class="submit-bar">
+  <button class="primary" onclick="submitForm()">Submit &amp; regenerate brand book</button>
+  <span id="status"></span>
+</div>
+
+<script>
+const SPECTRUMS=[
+ ["Trusted","Pediatrician-recommended, the safe choice","Challenger","Crusades against big food, irreverent"],
+ ["Clinical","Nutrient names, percentages, no-nonsense","Playful","Punny, characters, joy is the product"],
+ ["Premium","Organic, curated, parents pay for the best","Everyday","Every kitchen, every budget"],
+ ["Science-led","Transparency, exact ingredients, proof","Feeling-led","Sells the feeling of a thriving kid"],
+ ["Calm","Muted, clean, lots of air","Energetic","Bold, maximalist, cartoon energy"],
+ ["Heritage","Grandma's wisdom — ragi, ghee, tradition","Modern","New science, new formats, no legacy"],
+ ["Expert guide","The brand knows better, it prescribes","Equal friend","A fellow parent who did the research"],
+ ["Educates","Tells you exactly what's in it and why","Inspires","Paints the outcome, campaign-led"]];
+const PREFILL=[-3,-3,-3,-3,-3,-3,-3,-3];
+document.getElementById('spectrums').innerHTML=SPECTRUMS.map((s,i)=>`
+ <div class="spec">
+   <div class="ends"><span>${s[0]}<small>${s[1]}</small></span><span class="r">${s[2]}<small>${s[3]}</small></span></div>
+   <input type="range" min="-3" max="3" step="1" value="${PREFILL[i]}" id="spec-${i}">
+ </div>`).join('');
+
+/* traits — mode tabs + single click */
+const TRAITS=["Matter-of-fact","Gentle","Feminine","Luxury","Practical","Candid","Transparent","Cute","Affordable","Experimental","Clean","Joyful","Trusted","Edgy","Nurturing","Innovative","Empowering","Tested","Sleek","Friendly","Honest","Bold","Visionary","Confident","Kind","Comfort","Supportive","Indulgent","Focused","Expert","With Love","Conscious","Vibrant","Sensorial","Thoughtful"];
+const PRE_TOP=["Cute","Affordable","Joyful","Tested","Friendly"];
+const PRE_NEVER=["Gentle","Feminine","Luxury","Experimental","Clean"];
+let mode='top';
+function setMode(m){mode=m;
+  document.getElementById('mode-top').classList.toggle('on',m==='top');
+  document.getElementById('mode-never').classList.toggle('on',m==='never');}
+const tBox=document.getElementById('traits');
+tBox.innerHTML=TRAITS.map(t=>{
+  const cls=PRE_TOP.includes(t)?' top':PRE_NEVER.includes(t)?' never':'';
+  return `<span class="trait${cls}" data-t="${t}">${t}</span>`;}).join('');
+function counts(){
+  document.getElementById('c-top').textContent=document.querySelectorAll('.trait.top').length;
+  document.getElementById('c-never').textContent=document.querySelectorAll('.trait.never').length;}
+counts();
+tBox.addEventListener('click',e=>{
+  const el=e.target.closest('.trait'); if(!el)return;
+  const had=el.classList.contains(mode);
+  el.classList.remove('top','never');
+  if(!had)el.classList.add(mode);
+  counts();
+});
+
+/* archetypes — checkboxes, tick order = rank */
+const ARCHETYPES=[
+ ["Sage","Knowledge — every question can and should be answered (TED, Google)"],
+ ["Caregiver","Service — everyone deserves to feel cared for (J&J, Himalaya)"],
+ ["Innocent","Safety — the glass is half full (Dove, Paper Boat)"],
+ ["Ruler","Control — become the role model others look up to (Rolex, Taj)"],
+ ["Creator","Innovation — if it can be imagined, it can be created (Lego, Apple)"],
+ ["Explorer","Freedom — be who you want to be (Jeep, Wildcraft)"],
+ ["Hero","Mastery — with belief and hard work, the world gets better (Nike)"],
+ ["Magician","Power — transform the ordinary into extraordinary (Disney, Dyson)"],
+ ["Everyman","Belonging — nothing beats being accepted (IKEA, Amul)"],
+ ["Lover","Intimacy — go the distance to make people feel special (Tanishq)"],
+ ["Jester","Enjoyment — life is too short to be serious (Frooti, Skittles)"],
+ ["Outlaw","Liberation — rules are meant to be broken (Virgin, Diesel)"]];
+let archOrder=["Sage","Caregiver","Creator"]; // tick order = rank, prefilled
+document.getElementById('archetypes').innerHTML=ARCHETYPES.map((a,i)=>`
+ <label class="arch" id="arch-${i}">
+   <input type="checkbox" data-a="${a[0]}" onchange="toggleArch(this)">
+   <span class="rank"></span>
+   <h3>${a[0]}</h3><p>${a[1]}</p>
+ </label>`).join('');
+function toggleArch(cb){
+  const name=cb.dataset.a;
+  if(cb.checked){
+    if(archOrder.length>=3){cb.checked=false;flash('Max 3 archetypes — untick one first.');return}
+    archOrder.push(name);
+  }else{archOrder=archOrder.filter(n=>n!==name)}
+  paintArch();
+}
+function paintArch(){
+  document.querySelectorAll('.arch input').forEach(cb=>{
+    const i=archOrder.indexOf(cb.dataset.a);
+    cb.checked=i>-1;
+    const card=cb.closest('.arch');
+    card.classList.toggle('picked',i>-1);
+    card.querySelector('.rank').textContent=i>-1?['1ST','2ND','3RD'][i]:'';
+  });
+}
+paintArch();
+function flash(msg){const st=document.getElementById('status');st.textContent=msg;st.className='err';setTimeout(()=>{st.textContent='';st.className=''},2500)}
+
+/* this or that */
+const TOT=[
+ ["Canvas","Light canvas","Airy, editorial, clean","Dark canvas","Premium, tech-forward"],
+ ["Display type","Serif display","Editorial authority","Sans display","Modern utility"],
+ ["Pages carried by","Photography-led","Real imagery carries pages","Typography-led","Type carries pages"],
+ ["Density","Minimal","Restraint, whitespace","Expressive","Pattern, color, density"],
+ ["Color system","One accent","Single signature highlight","Full palette","Colorful system"],
+ ["Motion","Calm motion","Fades and slides","Playful motion","Bounce and spring"],
+ ["Corners","Rounded","Pill buttons, soft cards","Sharp","Crisp rectangles"],
+ ["Tone","Educational","Explain like an expert","Conversational","Talk like a friend"]];
+const PRE_TOT=["Light canvas","Sans display","Photography-led","Expressive","Full palette","Playful motion","Sharp","Conversational"];
+document.getElementById('tot').innerHTML=TOT.map((t,i)=>`
+ <div class="tot"><div class="q">${t[0]}</div>
+  <label><input type="radio" name="tot-${i}" value="${t[1]}" ${PRE_TOT[i]===t[1]?'checked':''}><b>${t[1]}</b><small>${t[2]}</small></label>
+  <label><input type="radio" name="tot-${i}" value="${t[3]}" ${PRE_TOT[i]===t[3]?'checked':''}><b>${t[3]}</b><small>${t[4]}</small></label>
+ </div>`).join('');
+
+function submitForm(){
+  const st=document.getElementById('status'); st.className='';
+  const top=[...document.querySelectorAll('.trait.top')].map(e=>e.dataset.t);
+  const never=[...document.querySelectorAll('.trait.never')].map(e=>e.dataset.t);
+  const archetypes=archOrder.map((n,i)=>({rank:i+1,name:n}));
+  const idea=document.getElementById('s-idea').value.trim();
+  if(top.length<3){st.textContent='Pick at least 3 TOP traits.';st.className='err';return}
+  if(archetypes.length<1){st.textContent='Tick at least one archetype.';st.className='err';return}
+  if(!idea){st.textContent='"The one idea to protect" is the spine of the book — give me something, even rough.';st.className='err';return}
+  const data={
+    basics:{name:document.getElementById('f-name').value,what:document.getElementById('f-what').value,audience:document.getElementById('f-aud').value},
+    spectrums:SPECTRUMS.map((s,i)=>({axis:s[0]+' ↔ '+s[2],value:+document.getElementById('spec-'+i).value})),
+    traits:{top,never},
+    archetypes,
+    thisOrThat:TOT.map((t,i)=>({q:t[0],pick:(document.querySelector(`input[name=tot-${i}]:checked`)||{}).value||null})),
+    strategy:{mission:val('s-mission'),enemy:val('s-enemy'),neverSay:val('s-neversay'),idea,feel:val('s-feel'),neverFeel:val('s-neverfeel'),whyNow:val('s-whynow')}
+  };
+  st.textContent='Submitting…';
+  fetch('/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+    .then(r=>{if(!r.ok)throw 0;st.textContent='Submitted. Go back to Claude — your brand book is being regenerated.';st.className='ok';document.querySelector('button.primary').disabled=true;})
+    .catch(()=>{st.textContent='Could not reach the local server. Ask Claude to restart it.';st.className='err';});
+}
+function val(id){return document.getElementById(id).value.trim()}
+</script>
+</body>
+</html>
